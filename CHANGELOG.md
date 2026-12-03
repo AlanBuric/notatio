@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1
+
+### Fixed
+
+- A visible annotation is redrawn when its target returns to the layout, for example after `display: none`.
+
 ## v0.1.0
 
 ### Breaking

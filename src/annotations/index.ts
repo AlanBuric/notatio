@@ -363,8 +363,6 @@ class RoughAnnotationImpl implements RoughAnnotation {
   }
 
   #rectsDiffer(rects: Rectangle[]): boolean {
-    if (!this.#lastSizes.length) return false;
-
     if (rects.length !== this.#lastSizes.length) return true;
 
     return rects.some((rect, index) => !isSameRect(rect, this.#lastSizes[index]));

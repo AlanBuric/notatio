@@ -96,6 +96,20 @@ describe('resize handling', () => {
     expect(getPathsFor(element)[0]?.getAttribute('d')).toBe(before);
   });
 
+  it('redraws after the element was removed from layout and brought back', async () => {
+    const element = sized(100);
+
+    annotate(element, { type: 'box', animate: false, padding: 0, iterations: 1 }).show();
+
+    element.style.display = 'none';
+    await waitUntil(() => getPathsFor(element).length === 0);
+
+    element.style.display = 'block';
+    await waitUntil(() => getPathsFor(element).length > 0);
+
+    expect(Math.abs(getAnnotationWidth(element) - 100)).toBeLessThan(STROKE_JITTER);
+  });
+
   it('does not redraw a hidden annotation', async () => {
     const element = sized(100);
     const annotation = annotate(element, { type: 'box', animate: false, padding: 0 });
